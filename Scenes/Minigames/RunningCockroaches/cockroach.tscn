@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://egsx33afffij"]
+
+[ext_resource type="Script" uid="uid://b038lc8mrl2ta" path="res://Scripts/Minigames/cockroach.gd" id="1_643hn"]
+[ext_resource type="Texture2D" uid="uid://bsit1gyvri8w5" path="res://Sprites/AnimationFrames/Bodies/Cockroach/cockroach_frame1.png" id="2_3p1ya"]
+[ext_resource type="Texture2D" uid="uid://dg0b47fge3iq8" path="res://Sprites/AnimationFrames/Bodies/Cockroach/cockroach_frame2.png" id="3_2g0gw"]
+[ext_resource type="Texture2D" uid="uid://bpi5crp000a13" path="res://Sprites/AnimationFrames/Bodies/Cockroach/cockroach_frame3.png" id="4_b3j1a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_81klu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3p1ya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2g0gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b3j1a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hmrax"]
+radius = 13.0
+height = 44.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kuqfg"]
+radius = 15.0
+height = 46.0
+
+[node name="Cockroach" type="CharacterBody2D" unique_id=1771007820]
+script = ExtResource("1_643hn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2088798004]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_81klu")
+autoplay = "default"
+offset = Vector2(24, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=870754781]
+shape = SubResource("CapsuleShape2D_hmrax")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="Ricochet" type="Area2D" parent="." unique_id=1724898179]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ricochet" unique_id=2074697168]
+shape = SubResource("CapsuleShape2D_kuqfg")

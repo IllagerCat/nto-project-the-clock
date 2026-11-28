@@ -15,14 +15,14 @@ size = Vector2(238, 36)
 [node name="Background" type="Sprite2D" parent="." unique_id=1809369031]
 texture = ExtResource("1_158mb")
 
-[node name="Play" type="Area2D" parent="." unique_id=1237930543]
+[node name="ToImprovements" type="Area2D" parent="." unique_id=1237930543]
 position = Vector2(0, 100)
 script = ExtResource("2_wwsa2")
 
-[node name="Sprite2D" type="Sprite2D" parent="Play" unique_id=163347490]
+[node name="Sprite2D" type="Sprite2D" parent="ToImprovements" unique_id=163347490]
 texture = ExtResource("3_jsrd8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Play" unique_id=1014285616]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToImprovements" unique_id=1014285616]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_81klu")
 debug_color = Color(0.69631135, 0.28152198, 1, 0.41960785)

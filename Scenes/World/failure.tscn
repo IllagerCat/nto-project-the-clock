@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bkdahxow4c30y"]
+
+[ext_resource type="Texture2D" uid="uid://8rohno2wg28" path="res://Sprites/Individual/UI/blackout.png" id="1_vt8jw"]
+[ext_resource type="Script" uid="uid://b6t75qvr53eca" path="res://Scripts/UI/menu_button.gd" id="2_s26no"]
+[ext_resource type="Script" uid="uid://n23w1iednakr" path="res://Scripts/UI/ingame_menu_button.gd" id="3_ydr7o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_81klu"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_hmrax"]
+font_size = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81klu"]
+size = Vector2(150, 19)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xttkw"]
+font_size = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4etse"]
+size = Vector2(76, 17)
+
+[node name="Node2D" type="Node2D" unique_id=1125974830]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=658195213]
+texture = ExtResource("1_vt8jw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1579380309]
+
+[node name="YouLose" type="Label" parent="." unique_id=1206036450]
+offset_left = -183.0
+offset_top = -34.5
+offset_right = 183.0
+offset_bottom = 34.5
+text = "Ты проиграл :("
+label_settings = SubResource("LabelSettings_81klu")
+
+[node name="Again" type="Area2D" parent="." unique_id=233503759]
+position = Vector2(0, 70)
+script = ExtResource("2_s26no")
+
+[node name="Label" type="Label" parent="Again" unique_id=153925559]
+offset_left = -75.0
+offset_top = -14.0
+offset_right = 75.0
+offset_bottom = 14.0
+text = "Начать заново"
+label_settings = SubResource("LabelSettings_hmrax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Again" unique_id=808889147]
+shape = SubResource("RectangleShape2D_81klu")
+
+[node name="ToMenu" type="Area2D" parent="." unique_id=1489577981]
+position = Vector2(0, 104)
+script = ExtResource("3_ydr7o")
+
+[node name="Label" type="Label" parent="ToMenu" unique_id=623845646]
+offset_left = -38.0
+offset_top = -14.0
+offset_right = 38.0
+offset_bottom = 14.0
+text = "В меню"
+label_settings = SubResource("LabelSettings_xttkw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToMenu" unique_id=218461181]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_4etse")

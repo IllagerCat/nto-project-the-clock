@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dyklqsm6d4ndv"]
+
+[ext_resource type="Script" uid="uid://dv3q1tcprswxe" path="res://Scripts/Minigames/memo_manage.gd" id="1_vg4ee"]
+[ext_resource type="Texture2D" uid="uid://8rohno2wg28" path="res://Sprites/Individual/UI/blackout.png" id="2_guw5a"]
+[ext_resource type="PackedScene" uid="uid://caxpnn3xdqbcw" path="res://Scenes/Minigames/Memo/card.tscn" id="2_m3a4s"]
+[ext_resource type="Texture2D" uid="uid://ddgtskxhrg4oc" path="res://Sprites/Individual/UI/minigame_background.png" id="4_hyerw"]
+[ext_resource type="Texture2D" uid="uid://ddqm4tc245a0" path="res://Sprites/Individual/UI/Bars/empty_minigame_bar.png" id="5_hyerw"]
+[ext_resource type="Texture2D" uid="uid://b6llr7xeathr7" path="res://Sprites/Individual/UI/Bars/full_minigame_bar.png" id="6_gpwxt"]
+
+[node name="Memo" type="Node2D" unique_id=2116466848]
+z_index = 3
+z_as_relative = false
+script = ExtResource("1_vg4ee")
+cardScene = ExtResource("2_m3a4s")
+
+[node name="Blackout" type="Sprite2D" parent="." unique_id=530117534]
+texture = ExtResource("2_guw5a")
+
+[node name="MinigameBackground" type="Sprite2D" parent="." unique_id=800548078]
+scale = Vector2(0.59893423, 0.5989342)
+texture = ExtResource("4_hyerw")
+
+[node name="Helper" type="Timer" parent="." unique_id=1807661903]
+one_shot = true
+ignore_time_scale = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1416632700]
+
+[node name="TimeBar" type="TextureProgressBar" parent="." unique_id=1666014925]
+offset_left = -255.0
+offset_top = 186.0
+offset_bottom = 216.0
+scale = Vector2(2, 2)
+step = 0.01
+texture_under = ExtResource("5_hyerw")
+texture_progress = ExtResource("6_gpwxt")

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cjj77up61ymqn"]
+
+[ext_resource type="Texture2D" uid="uid://rlqheg01jiqk" path="res://Sprites/Individual/World/winning_background.png" id="1_87cpl"]
+[ext_resource type="Script" uid="uid://bp5eibbcn858m" path="res://Scripts/UI/how_many_moneys.gd" id="2_87cpl"]
+[ext_resource type="Script" uid="uid://b6t75qvr53eca" path="res://Scripts/UI/menu_button.gd" id="3_3hqsi"]
+[ext_resource type="Script" uid="uid://n23w1iednakr" path="res://Scripts/UI/ingame_menu_button.gd" id="4_87cpl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_81klu"]
+font_size = 80
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kuqfg"]
+font_size = 39
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hmrax"]
+font_size = 33
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81klu"]
+size = Vector2(349, 37)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fipal"]
+font_size = 33
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjsh7"]
+size = Vector2(126, 31)
+
+[node name="Node2D" type="Node2D" unique_id=2134547910]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=571772796]
+scale = Vector2(1.9801224, 1.4266666)
+texture = ExtResource("1_87cpl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=554601023]
+
+[node name="YouWin" type="Label" parent="." unique_id=1663245771]
+offset_left = -250.0
+offset_top = -220.0
+offset_right = 250.0
+offset_bottom = -110.0
+text = "Ты победил!"
+label_settings = SubResource("LabelSettings_81klu")
+
+[node name="HowManyMoneys" type="Label" parent="." unique_id=682737923]
+offset_left = -247.0
+offset_top = -50.0
+offset_right = 250.0
+offset_bottom = 4.0
+label_settings = SubResource("LabelSettings_kuqfg")
+horizontal_alignment = 1
+script = ExtResource("2_87cpl")
+
+[node name="ToImprovements" type="Area2D" parent="." unique_id=1957894063]
+position = Vector2(0, 100)
+script = ExtResource("3_3hqsi")
+
+[node name="Label" type="Label" parent="ToImprovements" unique_id=1478613688]
+offset_left = -174.5
+offset_top = -23.0
+offset_right = 174.5
+offset_bottom = 23.0
+text = "Следующий уровень"
+label_settings = SubResource("LabelSettings_hmrax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToImprovements" unique_id=490139648]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_81klu")
+
+[node name="ToMenu" type="Area2D" parent="." unique_id=1489577981]
+position = Vector2(0, 186)
+script = ExtResource("4_87cpl")
+
+[node name="Label" type="Label" parent="ToMenu" unique_id=623845646]
+offset_left = -62.5
+offset_top = -23.0
+offset_right = 62.5
+offset_bottom = 23.0
+text = "В меню"
+label_settings = SubResource("LabelSettings_fipal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToMenu" unique_id=218461181]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_vjsh7")

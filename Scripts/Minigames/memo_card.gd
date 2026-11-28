@@ -11,14 +11,15 @@ func _ready():
 	memoManager.refuse.connect(_refusal)
 
 func _mouse_enter():
-	if not isOpened and memoManager.canOpening:
+	if not isOpened and memoManager.canOpening and not SignalBus.pausedByButton:
 		scale = Vector2(1.1, 1.1)
 
 func _mouse_exit():
 	scale = Vector2(1.0, 1.0)
 
 func _input_event(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+	and not SignalBus.pausedByButton:
 		if not isOpened and memoManager.canOpening:
 			memoManager.openedCards.append([cardType, global_position])
 			isOpened = true

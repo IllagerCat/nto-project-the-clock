@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dk2s1rg6roj7a"]
+
+[ext_resource type="Texture2D" uid="uid://8rohno2wg28" path="res://Sprites/Individual/UI/blackout.png" id="1_383cv"]
+[ext_resource type="Script" uid="uid://n23w1iednakr" path="res://Scripts/UI/ingame_menu_button.gd" id="2_40rj4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqfg"]
+size = Vector2(152, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_81klu"]
+font_size = 24
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81klu"]
+size = Vector2(90, 20)
+
+[node name="InGameMenu" type="Node2D" unique_id=727027837]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=585533503]
+layer = 3
+
+[node name="Blackout" type="Sprite2D" parent="CanvasLayer" unique_id=1798257604]
+position = Vector2(576.5, 322.5)
+texture = ExtResource("1_383cv")
+
+[node name="Continue" type="Area2D" parent="CanvasLayer" unique_id=725160291]
+position = Vector2(576.5, 292.5)
+script = ExtResource("2_40rj4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Continue" unique_id=1319191125]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_kuqfg")
+
+[node name="Label" type="Label" parent="CanvasLayer/Continue" unique_id=502020845]
+offset_left = -77.0
+offset_top = -17.0
+offset_right = 77.0
+offset_bottom = 17.0
+text = "Продолжить"
+label_settings = SubResource("LabelSettings_81klu")
+metadata/_edit_use_anchors_ = true
+
+[node name="InMenu" type="Area2D" parent="CanvasLayer" unique_id=1194303335]
+position = Vector2(576.5, 352.5)
+script = ExtResource("2_40rj4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/InMenu" unique_id=513130561]
+shape = SubResource("RectangleShape2D_81klu")
+
+[node name="Label" type="Label" parent="CanvasLayer/InMenu" unique_id=941411553]
+offset_left = -77.0
+offset_top = -17.0
+offset_right = 77.0
+offset_bottom = 17.0
+text = "В меню"
+label_settings = SubResource("LabelSettings_81klu")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

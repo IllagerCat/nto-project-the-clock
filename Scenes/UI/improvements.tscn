@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://bs35wu7x3cx4w"]
+
+[ext_resource type="Texture2D" uid="uid://8rohno2wg28" path="res://Sprites/Individual/UI/blackout.png" id="1_0dsj5"]
+[ext_resource type="Texture2D" uid="uid://ddgtskxhrg4oc" path="res://Sprites/Individual/UI/minigame_background.png" id="2_1wa5j"]
+[ext_resource type="Script" uid="uid://cntq3wi80klf8" path="res://Scripts/UI/improve_buttons.gd" id="3_fan4h"]
+[ext_resource type="Texture2D" uid="uid://uhx2h7ahvxu8" path="res://Sprites/Individual/UI/ImproveIcons/speed_improve.png" id="4_gio7u"]
+[ext_resource type="Texture2D" uid="uid://dw676d8kjtm20" path="res://Sprites/Individual/UI/ImproveIcons/speed_improve_on_cover.png" id="5_w4abo"]
+[ext_resource type="Texture2D" uid="uid://byfimw8sfgiga" path="res://Sprites/Individual/UI/ImproveIcons/speed_improve_pressed.png" id="6_4ouug"]
+[ext_resource type="Texture2D" uid="uid://0gptdo8x7yoj" path="res://Sprites/Individual/UI/ImproveIcons/time_improve.png" id="7_c0wct"]
+[ext_resource type="Texture2D" uid="uid://b7ugwouf6ayfk" path="res://Sprites/Individual/UI/ImproveIcons/time_improve_on_cover.png" id="8_3sgx0"]
+[ext_resource type="Texture2D" uid="uid://b17xqqk5af5xg" path="res://Sprites/Individual/UI/ImproveIcons/time_improve_pressed.png" id="9_jnyym"]
+[ext_resource type="Texture2D" uid="uid://dp8d8gvpoh4e" path="res://Sprites/Individual/UI/ImproveIcons/game_improve.png" id="10_qq0bf"]
+[ext_resource type="Texture2D" uid="uid://cqqxunuq5mvjp" path="res://Sprites/Individual/UI/ImproveIcons/game_improve_on_cover.png" id="11_v4ku3"]
+[ext_resource type="Texture2D" uid="uid://b0e3uu2clh1bw" path="res://Sprites/Individual/UI/ImproveIcons/game_improve_pressed.png" id="12_ku6m2"]
+[ext_resource type="Script" uid="uid://b6t75qvr53eca" path="res://Scripts/UI/menu_button.gd" id="13_1wa5j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_81klu"]
+font_size = 30
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_81klu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gio7u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_w4abo")
+}],
+"loop": 1,
+"name": &"on_cover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4ouug")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kuqfg"]
+radius = 99.00505
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kuqfg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_c0wct")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_3sgx0")
+}],
+"loop": 1,
+"name": &"on_cover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_jnyym")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hmrax"]
+radius = 99.0202
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hmrax"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_qq0bf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_v4ku3")
+}],
+"loop": 1,
+"name": &"on_cover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_ku6m2")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fipal"]
+radius = 100.04499
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqfg"]
+size = Vector2(133, 20)
+
+[node name="Improvements" type="Node2D" unique_id=1997156580]
+
+[node name="Blackout" type="Sprite2D" parent="." unique_id=558481825]
+texture = ExtResource("1_0dsj5")
+
+[node name="Window" type="Sprite2D" parent="." unique_id=1331673585]
+position = Vector2(0, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_1wa5j")
+
+[node name="ChooseTheImprovements" type="Label" parent="." unique_id=2028903441]
+offset_left = -165.0
+offset_top = -200.0
+offset_right = 165.0
+offset_bottom = -158.0
+text = "Выберите улучшения"
+label_settings = SubResource("LabelSettings_81klu")
+horizontal_alignment = 1
+
+[node name="SpeedImprove" type="Area2D" parent="." unique_id=315539298]
+position = Vector2(-150, 0)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("3_fan4h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SpeedImprove" unique_id=1445031396]
+sprite_frames = SubResource("SpriteFrames_81klu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpeedImprove" unique_id=458117694]
+shape = SubResource("CircleShape2D_kuqfg")
+
+[node name="TimeImprove" type="Area2D" parent="." unique_id=1545790620]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("3_fan4h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TimeImprove" unique_id=183780788]
+sprite_frames = SubResource("SpriteFrames_kuqfg")
+animation = &"pressed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TimeImprove" unique_id=1551351460]
+shape = SubResource("CircleShape2D_hmrax")
+
+[node name="GameImprove" type="Area2D" parent="." unique_id=730146019]
+position = Vector2(150, 0)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("3_fan4h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameImprove" unique_id=375215829]
+sprite_frames = SubResource("SpriteFrames_hmrax")
+animation = &"pressed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameImprove" unique_id=1795089182]
+shape = SubResource("CircleShape2D_fipal")
+
+[node name="Description" type="Label" parent="." unique_id=915774134]
+offset_left = -168.0
+offset_top = -100.0
+offset_right = 168.0
+offset_bottom = -77.0
+horizontal_alignment = 1
+
+[node name="Play" type="Area2D" parent="." unique_id=1561408994]
+position = Vector2(0, 100)
+script = ExtResource("13_1wa5j")
+
+[node name="Label" type="Label" parent="Play" unique_id=822843387]
+offset_left = -65.0
+offset_top = -11.5
+offset_right = 65.0
+offset_bottom = 11.5
+text = "Начать уровень"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Play" unique_id=822168095]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_kuqfg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1038695675]

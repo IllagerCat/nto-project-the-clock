@@ -2,7 +2,7 @@ extends Node
 
 @export var taskScene: PackedScene
 @onready var timer: Timer = $Timer
-@onready var player: CharacterBody2D = self.get_parent().get_node('Player')
+@onready var player: CharacterBody2D = get_parent().get_node('Player')
 var positions := [Vector2(-300.0, -500.0), Vector2(0.0, -500.0), Vector2(300.0, -500.0), \
 Vector2(-300.0, 0.0), Vector2(0.0, 0.0), Vector2(300.0, 0.0)]
 var weights := [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]

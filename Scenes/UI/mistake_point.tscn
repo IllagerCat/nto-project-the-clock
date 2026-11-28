@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://oiybovycugks"]
+
+[ext_resource type="Texture2D" uid="uid://dmcr235yh2r1r" path="res://Sprites/Individual/UI/heart_broken.png" id="1_djcx0"]
+
+[node name="MistakePoint" type="Sprite2D" unique_id=1175015840]
+scale = Vector2(0.052, 0.052)
+texture = ExtResource("1_djcx0")
+offset = Vector2(26, 0)
