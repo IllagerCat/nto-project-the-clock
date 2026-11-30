@@ -5,7 +5,7 @@ extends TextureProgressBar
 func _ready():
 	var config := ConfigFile.new()
 	config.load("user://config.cfg")
-	timer.wait_time = randf_range(4.0, 7.0) + (5 - config.get_value("level", "levelNumber", 1))
+	timer.wait_time = randf_range(4.0, 7.0) + (10 - (config.get_value("level", "levelNumber", 1) * 2))
 	max_value = timer.wait_time
 	timer.timeout.connect(_deleting)
 	timer.start()
@@ -20,4 +20,5 @@ func _process(delta: float):
 
 func _deleting():
 	SignalBus.was_mistake.emit()
+	get_tree().current_scene.get_node('Sounds').get_node('Failure').playing = true
 	get_parent().queue_free()

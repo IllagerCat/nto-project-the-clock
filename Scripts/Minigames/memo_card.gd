@@ -9,6 +9,7 @@ func _ready():
 	memoManager = get_parent()
 	memoManager.accept.connect(_acceptance)
 	memoManager.refuse.connect(_refusal)
+	typeSprytes.play("top")
 
 func _mouse_enter():
 	if not isOpened and memoManager.canOpening and not SignalBus.pausedByButton:

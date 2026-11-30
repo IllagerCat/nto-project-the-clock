@@ -82,10 +82,12 @@ func _access():
 		canOpening = true
 	else:
 		refuse.emit()
+		get_tree().current_scene.get_node('Sounds').get_node('Failure').playing = true
 		openedCards = []
 		canOpening = true
 
 func _failure():
 	SignalBus.was_mistake.emit()
 	SignalBus.pause = false
+	get_tree().current_scene.get_node('Sounds').get_node('Failure').playing = true
 	queue_free()

@@ -9,6 +9,9 @@ var weights := [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 var isTaskHere := [false, false, false, false, false, false]
 
 func _ready():
+	var config = ConfigFile.new()
+	config.load("user://config.cfg")
+	timer.wait_time = 16 - config.get_value("level", "levelNumber", 1)
 	timer.timeout.connect(_task_spawn)
 
 @warning_ignore("unused_parameter")

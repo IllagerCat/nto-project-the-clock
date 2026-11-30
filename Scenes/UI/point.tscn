@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dvfr2x1urjskg" path="res://Sprites/Individual/UI/Bars/empty_task_bar.png" id="4_r77gr"]
 [ext_resource type="Texture2D" uid="uid://co15hct4ym3fd" path="res://Sprites/Individual/UI/Bars/full_task_bar.png" id="5_pxjp1"]
 [ext_resource type="Script" uid="uid://dtere83p6mbnr" path="res://Scripts/World/task_time.gd" id="6_3n3y4"]
+[ext_resource type="AudioStream" uid="uid://b30w10w3lhxq8" path="res://Sounds/UI/spawn_task.wav" id="8_3n3y4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kuqfg"]
 radius = 75.32596
@@ -39,3 +40,9 @@ script = ExtResource("6_3n3y4")
 
 [node name="Timer" type="Timer" parent="." unique_id=202606496]
 one_shot = true
+
+[node name="Spawn" type="AudioStreamPlayer2D" parent="." unique_id=1990703450]
+stream = ExtResource("8_3n3y4")
+volume_db = -1.0
+autoplay = true
+attenuation = 3.0

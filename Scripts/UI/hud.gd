@@ -11,12 +11,19 @@ var maxFreezeBalance: float
 func _ready():
 	var config := ConfigFile.new()
 	config.load("user://config.cfg")
+	var level = config.get_value("level", "levelNumber", 0)
 	maxFreezeBalance = 5.0 * (config.get_value("improvements", "timeImprove", 0) + 1)
 	freezeBalanceBar = get_parent().get_node("FreezeBar")
 	freezeBalanceBar.max_value = maxFreezeBalance
 	pauseButton.input_event.connect(_pause)
-	freezeButton.input_event.connect(_freeze)
-	speedUpButton.input_event.connect(_speedUp)
+	if level > 1:
+		freezeButton.input_event.connect(_freeze)
+		speedUpButton.input_event.connect(_speedUp)
+	else:
+		freezeButton.get_parent().visible = false
+		speedUpButton.get_parent().visible = false
+		freezeBalanceBar.visible = false
+		freezeBalanceBar.get_parent().get_node('FreezeTimeIcon').visible = false
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float):

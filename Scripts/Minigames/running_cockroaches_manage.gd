@@ -12,12 +12,13 @@ var spawnProperties = \
 [Vector2(310.0, 0.0), Vector2(-1.0, 0.0)], \
 [Vector2(-310.0, -150.0), Vector2(1.0, 0.0)], \
 [Vector2(310.0, -150.0), Vector2(-1.0, 0.0)], \
-[Vector2(150.0, -250.0), Vector2(0.0, 1.0)], \
-[Vector2(0.0, -250.0), Vector2(0.0, 1.0)], \
-[Vector2(-150.0, -250.0), Vector2(0.0, 1.0)]]
+[Vector2(150.0, -200.0), Vector2(0.0, 1.0)], \
+[Vector2(0.0, -200.0), Vector2(0.0, 1.0)], \
+[Vector2(-150.0, -200.0), Vector2(0.0, 1.0)]]
 var needCockroachesKill: int
 var config := ConfigFile.new()
 var level: int = 1
+var chanceCoef: float = 0.02
 
 func _ready():
 	config.load("user://config.cfg")
@@ -38,8 +39,8 @@ func _physics_process(delta: float):
 		SignalBus.is_minigame = false
 		queue_free()
 	if not SignalBus.pausedByButton and \
-	not RandomNumberGenerator.new().rand_weighted([max(0.02, 0.02 * (level - 1)), \
-	1.0 - max(0.02, 0.02 * (level - 1))]):
+	not RandomNumberGenerator.new().rand_weighted([max(chanceCoef, chanceCoef * (level - 1)), \
+	1.0 - max(chanceCoef, chanceCoef * (level - 1))]):
 		var properties: Array = spawnProperties.pick_random()
 		var cockroach = cockroachScene.instantiate()
 		cockroach.global_position = properties[0]
@@ -56,4 +57,5 @@ func _physics_process(delta: float):
 func _failure():
 	SignalBus.was_mistake.emit()
 	SignalBus.pause = false
+	get_tree().current_scene.get_node('Sounds').get_node('Failure').playing = true
 	queue_free()

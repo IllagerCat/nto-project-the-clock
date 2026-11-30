@@ -5,6 +5,7 @@ extends CharacterBody2D
 var speed = 500.0
 var directions := [Vector2(1.0, 0.0), Vector2(-1.0, 0.0), Vector2(0.0, 1.0), Vector2(0.0, -1.0)]
 var weights := [1.0, 1.0, 1.0, 1.0]
+var chance = 0.0000000001
 
 func _ready():
 	cockroachArea.area_entered.connect(_ricochet)
@@ -17,6 +18,14 @@ func _physics_process(delta: float):
 	velocity = direction * speed
 	if not SignalBus.pausedByButton:
 		move_and_slide()
+	
+	if not SignalBus.pausedByButton and RandomNumberGenerator.new().rand_weighted([1.0 - chance, chance]):
+		_recounting_weights()
+		var index := RandomNumberGenerator.new().rand_weighted(weights)
+		direction = directions[index]
+		chance = 0.0000000001
+	else:
+		chance *= 1.1
 
 func _ricochet(area: Area2D):
 	if area.name == 'Ricochet':
@@ -37,4 +46,5 @@ func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
 	and not SignalBus.pausedByButton:
 		get_parent().get_parent().needCockroachesKill -= 1
+		get_tree().current_scene.get_node('Sounds').get_node('CockroachDeath').playing = true
 		queue_free()

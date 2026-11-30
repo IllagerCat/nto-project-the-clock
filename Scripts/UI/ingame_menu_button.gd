@@ -9,7 +9,7 @@ func _input_event(_viewport, event, _shape_idx):
 		else:
 			SignalBus.is_minigame = false
 			SignalBus.pause = false
-			get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+			get_tree().change_scene_to_file("res://Scenes/menu.scn")
 
 func _mouse_enter():
 	scale = Vector2(1.1, 1.1)

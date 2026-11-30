@@ -28,19 +28,18 @@ func _mouse_exit():
 
 func _task_start(body):
 	if body.name == 'Player':
-		if global_position in body.targets:
-			SignalBus.pause = true
-			SignalBus.is_minigame = true
-			var minigameVariant = RandomNumberGenerator.new().rand_weighted([1.0, 1.0, 1.0])
-			if minigameVariant == 0:
-				var memo = memoScene.instantiate()
-				var cam_pos = get_tree().current_scene.get_node('Camera').global_position
-				get_tree().current_scene.add_child.call_deferred(memo)
-				memo.set_deferred("global_position", cam_pos)
-				get_parent().queue_free()
-			else:
-				var runningCockroaches = runningCockroachesScene.instantiate()
-				var cam_pos = get_tree().current_scene.get_node('Camera').global_position
-				get_tree().current_scene.add_child.call_deferred(runningCockroaches)
-				runningCockroaches.set_deferred("global_position", cam_pos)
-				get_parent().queue_free()
+		SignalBus.pause = true
+		SignalBus.is_minigame = true
+		var minigameVariant = RandomNumberGenerator.new().rand_weighted([1.0, 1.0, 1.0])
+		if minigameVariant == 0:
+			var memo = memoScene.instantiate()
+			var cam_pos = get_tree().current_scene.get_node('Camera').global_position
+			get_tree().current_scene.add_child.call_deferred(memo)
+			memo.set_deferred("global_position", cam_pos)
+			get_parent().queue_free()
+		else:
+			var runningCockroaches = runningCockroachesScene.instantiate()
+			var cam_pos = get_tree().current_scene.get_node('Camera').global_position
+			get_tree().current_scene.add_child.call_deferred(runningCockroaches)
+			runningCockroaches.set_deferred("global_position", cam_pos)
+			get_parent().queue_free()

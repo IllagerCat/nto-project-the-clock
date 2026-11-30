@@ -2,17 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://8rohno2wg28" path="res://Sprites/Individual/UI/blackout.png" id="1_rt8rd"]
 [ext_resource type="Script" uid="uid://d2a7ixyvhvmck" path="res://Scripts/Minigames/running_cockroaches_manage.gd" id="1_xrim1"]
-[ext_resource type="Texture2D" uid="uid://ddgtskxhrg4oc" path="res://Sprites/Individual/UI/minigame_background.png" id="2_xrr6n"]
 [ext_resource type="Texture2D" uid="uid://ddqm4tc245a0" path="res://Sprites/Individual/UI/Bars/empty_minigame_bar.png" id="3_xrim1"]
 [ext_resource type="Texture2D" uid="uid://b6llr7xeathr7" path="res://Sprites/Individual/UI/Bars/full_minigame_bar.png" id="4_rhxut"]
+[ext_resource type="Texture2D" uid="uid://biuvo3h5jhhm6" path="res://Sprites/Individual/UI/cockroach_background.png" id="4_xrim1"]
 [ext_resource type="PackedScene" uid="uid://egsx33afffij" path="res://Scenes/Minigames/RunningCockroaches/cockroach.tscn" id="5_rt8rd"]
-[ext_resource type="Texture2D" uid="uid://dq8njhhlucrl7" path="res://Sprites/Individual/UI/gearwheel_wall.png" id="6_xrr6n"]
+[ext_resource type="Texture2D" uid="uid://wsx3im4df4yb" path="res://Sprites/Individual/UI/gearwheel_wall.png" id="6_xrr6n"]
+[ext_resource type="AudioStream" uid="uid://catb3yqrarlyw" path="res://Sounds/UI/confirm.wav" id="8_rhxut"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_81klu"]
 size = Vector2(254, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqfg"]
-size = Vector2(158, 690)
+size = Vector2(220, 690)
 
 [sub_resource type="LabelSettings" id="LabelSettings_81klu"]
 font_size = 40
@@ -31,8 +32,8 @@ cockroachScene = ExtResource("5_rt8rd")
 texture = ExtResource("1_rt8rd")
 
 [node name="MinigameBackground" type="Sprite2D" parent="." unique_id=800548078]
-scale = Vector2(0.59893423, 0.5989342)
-texture = ExtResource("2_xrr6n")
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_xrim1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1461243002]
 
@@ -56,20 +57,20 @@ position = Vector2(127.5, 15)
 shape = SubResource("RectangleShape2D_81klu")
 
 [node name="GearwheelWall" type="Sprite2D" parent="." unique_id=559492302]
-scale = Vector2(1.05, 1.05)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_xrr6n")
 
 [node name="DeathZones" type="Node2D" parent="." unique_id=2067982183]
 
 [node name="DeathZone" type="Area2D" parent="DeathZones" unique_id=251512562 groups=["CockroachDeath"]]
-position = Vector2(-412, 0)
+position = Vector2(-528, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZones/DeathZone" unique_id=1383947126]
 position = Vector2(4, 0)
 shape = SubResource("RectangleShape2D_kuqfg")
 
 [node name="DeathZone2" type="Area2D" parent="DeathZones" unique_id=562082636 groups=["CockroachDeath"]]
-position = Vector2(408, 0)
+position = Vector2(503, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZones/DeathZone2" unique_id=255005660]
 shape = SubResource("RectangleShape2D_kuqfg")
@@ -82,10 +83,11 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_kuqfg")
 
 [node name="DeathZone4" type="Area2D" parent="DeathZones" unique_id=432290144 groups=["CockroachDeath"]]
-position = Vector2(0, -354)
+position = Vector2(0, -382)
 rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZones/DeathZone4" unique_id=1035858671]
+position = Vector2(31, 0)
 shape = SubResource("RectangleShape2D_kuqfg")
 
 [node name="CockroachesLeft" type="Label" parent="." unique_id=499735642]
@@ -96,3 +98,7 @@ offset_bottom = -195.0
 text = "25"
 label_settings = SubResource("LabelSettings_81klu")
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1126056556]
+stream = ExtResource("8_rhxut")
+autoplay = true

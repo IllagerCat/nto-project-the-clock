@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://caxpnn3xdqbcw"]
 
 [ext_resource type="Script" uid="uid://cg15nbt7ypyvr" path="res://Scripts/Minigames/memo_card.gd" id="1_qo4hk"]
-[ext_resource type="Texture2D" uid="uid://c7jil2cp8tc8p" path="res://Sprites/Individual/Cards/glasses_card.png" id="2_sbvap"]
-[ext_resource type="Texture2D" uid="uid://7boqs7xaw2ip" path="res://Sprites/Individual/Cards/sand_clock_card.png" id="3_xg5rd"]
-[ext_resource type="Texture2D" uid="uid://b8b2ojhfipoto" path="res://Sprites/Individual/Cards/scroll_card.png" id="4_5kger"]
-[ext_resource type="Texture2D" uid="uid://di34t84hpehnm" path="res://Sprites/Individual/Cards/wall_clock_card.png" id="5_vn0yf"]
-[ext_resource type="Texture2D" uid="uid://b5jeyjxcl5rlg" path="res://Sprites/Individual/Cards/gearwheel_card.png" id="6_j2nk7"]
-[ext_resource type="Texture2D" uid="uid://bc2a5uy2ageu5" path="res://Sprites/Individual/Cards/top_card_side.png" id="7_2e0j5"]
+[ext_resource type="Texture2D" uid="uid://b8drv2mxlv6h1" path="res://Sprites/Individual/Cards/bottom_0.png" id="2_g42l2"]
+[ext_resource type="Texture2D" uid="uid://b7u3sjuxque3r" path="res://Sprites/Individual/Cards/bottom_1.png" id="3_w14ww"]
+[ext_resource type="Texture2D" uid="uid://cdj4ft28l1ak8" path="res://Sprites/Individual/Cards/bottom_2.png" id="4_k4uma"]
+[ext_resource type="Texture2D" uid="uid://bu8qbjblaa8gp" path="res://Sprites/Individual/Cards/bottom_3.png" id="5_06f8v"]
+[ext_resource type="Texture2D" uid="uid://vpk14jk3umii" path="res://Sprites/Individual/Cards/bottom_4.png" id="6_7rgy8"]
+[ext_resource type="Texture2D" uid="uid://bx7ryv683mu33" path="res://Sprites/Individual/Cards/upper.png" id="7_u44yn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_81klu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_sbvap")
+"texture": ExtResource("2_g42l2")
 }],
 "loop": 1,
 "name": &"bottom_0",
@@ -20,7 +20,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_xg5rd")
+"texture": ExtResource("3_w14ww")
 }],
 "loop": 1,
 "name": &"bottom_1",
@@ -28,7 +28,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_5kger")
+"texture": ExtResource("4_k4uma")
 }],
 "loop": 1,
 "name": &"bottom_2",
@@ -36,7 +36,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_vn0yf")
+"texture": ExtResource("5_06f8v")
 }],
 "loop": 1,
 "name": &"bottom_3",
@@ -44,7 +44,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_j2nk7")
+"texture": ExtResource("6_7rgy8")
 }],
 "loop": 1,
 "name": &"bottom_4",
@@ -52,7 +52,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_2e0j5")
+"texture": ExtResource("7_u44yn")
 }],
 "loop": 1,
 "name": &"top",
@@ -60,15 +60,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqfg"]
-size = Vector2(100, 160)
+size = Vector2(100, 165)
 
 [node name="Card" type="Area2D" unique_id=307322713]
 script = ExtResource("1_qo4hk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=858697069]
+scale = Vector2(0.59, 0.59)
 sprite_frames = SubResource("SpriteFrames_81klu")
-animation = &"top"
+animation = &"bottom_0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=853054983]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_kuqfg")
 debug_color = Color(1.9492954e-06, 0.6481564, 0.19924584, 0.41960785)
